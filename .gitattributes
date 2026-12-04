@@ -1,0 +1,2 @@
+# Preserve the original backup byte for byte on every platform.
+backup/* -text

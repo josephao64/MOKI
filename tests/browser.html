@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pruebas de integración MOKI</title>
+    <style>
+      body {
+        font: 18px/1.5 system-ui;
+        margin: 32px;
+        background: #fff;
+        color: #17291a;
+      }
+      #results {
+        max-width: 1100px;
+      }
+      li {
+        margin: 8px;
+      }
+      iframe {
+        width: 100%;
+        height: 850px;
+        border: 1px solid #ddd;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      .fail {
+        color: #a00;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="status">Ejecutando pruebas de integración…</h1>
+    <ol id="results"></ol>
+    <iframe title="MOKI en prueba" id="app" src="../index.html"></iframe>
+    <script src="browser-tests.js"></script>
+  </body>
+</html>

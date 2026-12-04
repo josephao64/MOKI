@@ -1,0 +1,81 @@
+/* Interaction feedback complements Taste's hero entrance and photo moment. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage > img {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flavor-choice > span {
+    transition:
+      transform 240ms ease,
+      outline-color 240ms ease;
+  }
+  .flavor-choice[aria-pressed="true"] > span {
+    transform: scale(1.12);
+  }
+  .mobile-menu:not([hidden]) {
+    animation: moki-menu-enter 240ms ease-out both;
+  }
+  .order-dialog[open] {
+    animation: moki-dialog-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .order-dialog[open]::backdrop {
+    animation: moki-backdrop-enter 240ms ease-out both;
+  }
+  .faq-list details[open] > p {
+    animation: moki-menu-enter 260ms ease-out both;
+  }
+  .add-to-cart.is-added > span {
+    animation: moki-check-enter 320ms ease-out both;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-stage > img:hover {
+    transform: translateY(-10px) scale(1.025);
+  }
+  .flavor-choice:hover > span {
+    transform: scale(1.15);
+  }
+}
+@keyframes moki-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes moki-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes moki-backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes moki-check-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage > img,
+  .flavor-choice > span {
+    transform: none;
+  }
+}

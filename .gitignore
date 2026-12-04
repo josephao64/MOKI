@@ -1,0 +1,8 @@
+dist/
+node_modules/
+shots/
+.agents/
+.taste-skill/
+.netlify/
+.env
+.env.*

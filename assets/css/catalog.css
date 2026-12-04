@@ -1,0 +1,101 @@
+/* Product exploration. Filters never change product data or availability. */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.flavor-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.flavor-filters button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: transparent;
+  font-size: 14px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.flavor-filters button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+#filter-status {
+  color: var(--muted);
+  font-size: 13px;
+}
+.flavor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.product-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: white;
+  transition: transform 0.25s var(--ease);
+}
+.product-card:hover {
+  transform: translateY(-2px);
+}
+.product-media {
+  height: 280px;
+  padding: 20px;
+  background: var(--card-tint);
+  overflow: hidden;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s var(--ease);
+}
+.product-card:hover .product-media img {
+  transform: scale(1.03);
+}
+.product-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+}
+.product-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+.product-details h3 {
+  font-size: 30px;
+  margin-top: 4px;
+}
+.product-add {
+  min-height: 44px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+.product-add span:last-child {
+  font-size: 22px;
+}
+.product-add:hover {
+  background: var(--ink);
+  color: white;
+}
+.small-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 24px;
+}

@@ -55,6 +55,12 @@ npm run build
 
 Los scripts `extract-original.py` y `modernize-markup.py` documentan la migración inicial. No se ejecutan en el desarrollo cotidiano: regeneran `index.html` desde el respaldo y reemplazarían ediciones posteriores.
 
+## Publicar en Netlify
+
+Conecta el repositorio `josephao64/MOKI` y selecciona la rama `main`. El archivo `netlify.toml` configura Node.js 22, el comando `npm run build` y la carpeta de publicación `dist`. El resultado incluye `index.html`, la entrada con el nombre original y todos los recursos de `assets/`.
+
+Para una carga manual, ejecuta `npm run build` y sube la carpeta `dist` completa. Los archivos fuente, pruebas y respaldo están en Git; las dependencias, perfiles de navegador y cachés locales se excluyen.
+
 ## Datos y pedidos
 
 - Se conserva la clave `moki-cart-v1` y su formato `{flavor, name, qty}` en `localStorage`.
@@ -72,4 +78,4 @@ El proyecto no administra inventario, pagos ni recepción de pedidos en un servi
 
 Se instaló `Leonxlnx/taste-skill` como `design-taste-frontend` en `.agents/skills/`. Se utilizaron sus pautas de composición, la combinación Bricolage Grotesque/Figtree, sus scripts de evaluación y módulos de animación originales. La paleta mantiene los colores de MOKI. El teléfono, el flujo de pedidos y los datos originales prevalecen sobre las convenciones genéricas de la skill para sitios de demostración.
 
-Las capturas y el informe de comprobaciones están en `shots/` y `VALIDACION.md`. No se ha publicado el sitio ni enviado un pedido real.
+El informe de comprobaciones está en `VALIDACION.md`; las capturas en `shots/` se conservan localmente. No se ha enviado un pedido real durante las pruebas.

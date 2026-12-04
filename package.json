@@ -1,0 +1,13 @@
+{
+  "name": "moki-bebidas",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Catálogo y pedidos personalizados MOKI. HTML, CSS y JavaScript sin dependencias de producción.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test tests/order.test.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
