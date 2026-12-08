@@ -17,6 +17,11 @@
       tint: "#f3dfce",
       ink: "#84482e",
       labelTop: "62%",
+      displayTitle: "CAFÉ",
+      accentColor: "#8C4519",
+      glowColor: "#F7DFC7",
+      softColor: "rgba(140, 69, 25, 0.14)",
+      particlesImage: "assets/images/particles/cafe.webp",
     },
     {
       name: "Chai",
@@ -26,6 +31,11 @@
       tint: "#f6e3c9",
       ink: "#805224",
       labelTop: "62%",
+      displayTitle: "CHAI",
+      accentColor: "#B8560A",
+      glowColor: "#FDE5C4",
+      softColor: "rgba(184, 86, 10, 0.14)",
+      particlesImage: "assets/images/particles/chai.webp",
     },
     {
       name: "Oreo",
@@ -35,6 +45,11 @@
       tint: "#ece5df",
       ink: "#655047",
       labelTop: "62%",
+      displayTitle: "OREO",
+      accentColor: "#533324",
+      glowColor: "#E8DDD5",
+      softColor: "rgba(83, 51, 36, 0.14)",
+      particlesImage: "assets/images/particles/oreo.webp",
     },
     {
       name: "Fresa",
@@ -44,6 +59,11 @@
       tint: "#f9dce2",
       ink: "#a13c52",
       labelTop: null,
+      displayTitle: "FRESA",
+      accentColor: "#D93552",
+      glowColor: "#FFE0E7",
+      softColor: "rgba(217, 53, 82, 0.14)",
+      particlesImage: "assets/images/particles/fresa.webp",
     },
     {
       name: "Caramelo",
@@ -53,6 +73,11 @@
       tint: "#efd8be",
       ink: "#8a502a",
       labelTop: null,
+      displayTitle: "CARAMELO",
+      accentColor: "#A85810",
+      glowColor: "#FCE6C8",
+      softColor: "rgba(168, 88, 16, 0.14)",
+      particlesImage: "assets/images/particles/caramelo.webp",
     },
     {
       name: "Matcha",
@@ -62,9 +87,25 @@
       tint: "#e2e8d6",
       ink: "#4e6243",
       labelTop: null,
+      displayTitle: "MATCHA",
+      accentColor: "#53731C",
+      glowColor: "#E4F1CC",
+      softColor: "rgba(83, 115, 28, 0.15)",
+      particlesImage: "assets/images/particles/matcha.webp",
     },
   ]);
+  M.heroOrder = Object.freeze([
+    "Fresa",
+    "Café",
+    "Matcha",
+    "Caramelo",
+    "Oreo",
+    "Chai",
+  ]);
   M.productFor = (name) => M.catalog.find((product) => product.name === name);
+  M.heroFlavors = Object.freeze(
+    M.heroOrder.map((name) => M.productFor(name)).filter(Boolean),
+  );
   M.imageFor = (name) =>
     "assets/images/" + (M.productFor(name) || M.catalog[0]).image + ".webp";
 })();

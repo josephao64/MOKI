@@ -42,8 +42,8 @@
   position: sticky;
   top: 108px;
   background: var(--flavor-tint);
-  border-radius: 16px;
-  padding: 28px 32px;
+  border-radius: 100px 100px 20px 20px;
+  padding: 40px 32px 28px;
   min-width: 0;
   transition: background-color 0.5s var(--ease);
 }
@@ -91,8 +91,9 @@
 }
 .name-ticket {
   padding: 14px;
-  border-top: 1px solid #48271930;
-  border-bottom: 1px solid #48271930;
+  background: #fffaf7;
+  border: 1px dashed #48271950;
+  border-radius: 8px;
   text-align: center;
 }
 .name-ticket span {

@@ -1,8 +1,45 @@
-/* Interaction feedback complements Taste's hero entrance and photo moment. */
+/* Interaction feedback, Hero floating & flavor-switching spring transitions. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-stage > img {
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* 1. Continuous ambient floating for bottle & flavor ingredients */
+  .cup-float {
+    animation: floatCup 3.8s ease-in-out infinite;
   }
+  .particles-float {
+    animation: floatParticles 4.5s ease-in-out infinite;
+  }
+
+  /* 2. Synchronized spring transition when switching flavors */
+  .stage-element {
+    transition:
+      transform 0.48s var(--ease-spring),
+      opacity 0.34s ease;
+  }
+  .particles-img.stage-element {
+    transition-delay: 0.04s;
+  }
+  .product-stage.is-switching .cup-img {
+    opacity: 0;
+    transform: scale(0.84) translateY(20px) rotate(-3deg);
+  }
+  .product-stage.is-switching .particles-img {
+    opacity: 0;
+    transform: scale(0.72) rotate(4deg);
+    transition-delay: 0s;
+  }
+  .product-stage.is-switching .bg-title {
+    opacity: 0;
+    transform: translateX(-50%) translateY(22px) scale(0.95);
+  }
+
+  /* 3. Continuous infinite marquee ribbon */
+  .marquee-track {
+    animation: marqueeScroll 24s linear infinite;
+  }
+  .hero-marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Existing MOKI micro-interactions */
   .flavor-choice > span {
     transition:
       transform 240ms ease,
@@ -12,7 +49,7 @@
     transform: scale(1.12);
   }
   .mobile-menu:not([hidden]) {
-    animation: moki-menu-enter 240ms ease-out both;
+    animation: moki-menu-enter 260ms var(--ease-spring) both;
   }
   .order-dialog[open] {
     animation: moki-dialog-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -27,24 +64,53 @@
     animation: moki-check-enter 320ms ease-out both;
   }
 }
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-stage > img:hover {
-    transform: translateY(-10px) scale(1.025);
-  }
   .flavor-choice:hover > span {
     transform: scale(1.15);
   }
 }
+
+@keyframes floatCup {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes floatParticles {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(6px) scale(1.03);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 @keyframes moki-menu-enter {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-8px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
+
 @keyframes moki-dialog-enter {
   from {
     opacity: 0;
@@ -55,6 +121,7 @@
     transform: translateY(0) scale(1);
   }
 }
+
 @keyframes moki-backdrop-enter {
   from {
     opacity: 0;
@@ -63,6 +130,7 @@
     opacity: 1;
   }
 }
+
 @keyframes moki-check-enter {
   from {
     opacity: 0;
@@ -73,8 +141,13 @@
     transform: scale(1);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-stage > img,
+  .cup-float,
+  .particles-float,
+  .marquee-track {
+    animation: none;
+  }
   .flavor-choice > span {
     transform: none;
   }

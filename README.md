@@ -76,6 +76,8 @@ El proyecto no administra inventario, pagos ni recepción de pedidos en un servi
 
 ## Diseño
 
+El rediseño actual aplica la skill oficial [frontend-design de Anthropic](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design/skills/frontend-design), instalada localmente en Codex. La portada usa el rosa de la etiqueta de Fresa, tipografía Bricolage con más presencia y botellas de diferentes escalas. El catálogo móvil muestra dos sabores por fila; los controles, identificadores y almacenamiento del pedido conservan su comportamiento.
+
 Se instaló `Leonxlnx/taste-skill` como `design-taste-frontend` en `.agents/skills/`. Se utilizaron sus pautas de composición, la combinación Bricolage Grotesque/Figtree, sus scripts de evaluación y módulos de animación originales. La paleta mantiene los colores de MOKI. El teléfono, el flujo de pedidos y los datos originales prevalecen sobre las convenciones genéricas de la skill para sitios de demostración.
 
 El informe de comprobaciones está en `VALIDACION.md`; las capturas en `shots/` se conservan localmente. No se ha enviado un pedido real durante las pruebas.

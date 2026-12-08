@@ -7,7 +7,7 @@
     <meta property="og:image" content="assets/images/hero.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fffcf8" />
+    <meta name="theme-color" content="#fff8f2" />
     <meta
       name="description"
       content="MOKI — Tu bebida, tu estilo. Descubre bebidas frías en una presentación única y reutilizable, con personalización de nombre. Pedidos en Jalapa, Guatemala."
@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&amp;family=Figtree:wght@400;500;600;700&amp;family=Pacifico&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&amp;family=Figtree:wght@400;500;600;700&amp;family=Outfit:wght@700;800;900&amp;family=Pacifico&amp;display=swap"
       rel="stylesheet"
     />
 
@@ -83,68 +83,189 @@
           aria-expanded="false"
           type="button"
         >
-          <span></span><span></span>
+          <span></span><span></span><span></span>
         </button>
       </div>
       <nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil" hidden>
-        <a href="#sabores">Sabores</a>
-        <a href="#concepto">Nuestra idea</a>
-        <a href="#personaliza">Personaliza tu MOKI</a>
-        <a href="#jalapa">Pedidos en Jalapa</a>
+        <div class="mobile-menu-inner">
+          <a href="#inicio">Inicio</a>
+          <a href="#sabores">Sabores</a>
+          <a href="#concepto">Nuestra idea</a>
+          <a href="#personaliza">Personaliza</a>
+          <a href="#jalapa">Jalapa</a>
+          <a class="btn mobile-menu-cta" href="#personaliza">Crear mi pedido</a>
+        </div>
       </nav>
     </header>
 
     <main id="contenido">
-      <section class="hero shell wrap" aria-labelledby="hero-title" data-enter>
-        <div class="hero-head">
-          <div>
-            <p class="eyebrow">MOKI · Jalapa, Guatemala</p>
-            <h1 id="hero-title">
-              Bebidas frías.<br /><span>Con tu nombre.</span>
-            </h1>
-          </div>
+      <section class="hero" aria-labelledby="hero-title" data-enter>
+        <div class="hero-grid shell wrap">
           <div class="hero-copy">
+            <span class="pill-badge">
+              <span class="pill-heart" aria-hidden="true">♥</span>
+              Bebidas frías personalizadas · Jalapa
+            </span>
+            <h1 id="hero-title">
+              Tu bebida fría,<br /><span class="highlight"
+                >con tu nombre.<svg
+                  class="highlight-wave"
+                  viewBox="0 0 260 12"
+                  fill="none"
+                  aria-hidden="true"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M3 8.5C46 2.5 92 2.5 130 6.5C168 10.5 216 9.5 257 3.5"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  /></svg
+              ></span>
+            </h1>
             <p class="hero-description">
-              Elige entre seis sabores, personaliza tu etiqueta y llévate una
-              botella para volver a usar.
+              Seis sabores helados en botella reutilizable, con tu nombre en la
+              etiqueta para disfrutar en Jalapa.
             </p>
-            <div class="hero-actions">
-              <a class="btn btn-dark" href="#personaliza">Crear mi pedido</a
-              ><a class="text-link" href="#sabores">Ver los sabores</a>
+          </div>
+
+          <div
+            class="product-stage"
+            id="productStage"
+            data-enter-media
+            aria-label="Escenario interactivo de sabores MOKI"
+          >
+            <div class="stage-visual">
+              <div class="radial-glow" aria-hidden="true"></div>
+              <span class="stage-sparkle stage-sparkle--tl" aria-hidden="true">✦</span>
+              <span class="stage-sparkle stage-sparkle--tr" aria-hidden="true">✦</span>
+              <span class="stage-heart stage-heart--l" aria-hidden="true">♥</span>
+              <span class="stage-heart stage-heart--r" aria-hidden="true">♥</span>
+              <p class="bg-title stage-element" id="bgTitle" aria-hidden="true">
+                FRESA
+              </p>
+              <div class="cup-float">
+                <img
+                  src="assets/images/fresa.webp"
+                  width="338"
+                  height="900"
+                  alt="Botella MOKI sabor Fresa"
+                  class="cup-img stage-element"
+                  id="cupImg"
+                  fetchpriority="high"
+                />
+              </div>
+              <div class="particles-float" aria-hidden="true">
+                <img
+                  src="assets/images/particles/fresa.webp"
+                  width="640"
+                  height="640"
+                  alt=""
+                  class="particles-img stage-element"
+                  id="particlesImg"
+                  fetchpriority="high"
+                />
+              </div>
             </div>
+
+            <div class="flavor-selector-card">
+              <p class="selector-label">
+                <span class="selector-heart" aria-hidden="true">♥</span>
+                Elige tu sabor
+              </p>
+              <div class="selector-controls">
+                <button
+                  type="button"
+                  class="selector-arrow"
+                  id="prevFlavor"
+                  aria-label="Sabor anterior"
+                >
+                  &lsaquo;
+                </button>
+                <div
+                  class="flavor-list"
+                  id="flavorList"
+                  role="group"
+                  aria-label="Seleccionar sabor de MOKI"
+                ></div>
+                <button
+                  type="button"
+                  class="selector-arrow"
+                  id="nextFlavor"
+                  aria-label="Siguiente sabor"
+                >
+                  &rsaquo;
+                </button>
+              </div>
+              <span
+                class="sr-only"
+                id="heroFlavorStatus"
+                role="status"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div
+              class="pagination-dots"
+              id="paginationDots"
+              role="group"
+              aria-label="Indicador de sabor"
+            ></div>
+          </div>
+
+          <div class="hero-actions-wrap">
+            <div class="hero-actions">
+              <a
+                class="btn hero-btn-primary"
+                id="heroCustomizeBtn"
+                href="#personaliza"
+                >Personalizar mi MOKI <span aria-hidden="true">&rarr;</span></a
+              >
+              <a class="btn hero-btn-outline" href="#sabores">Ver sabores</a>
+            </div>
+            <ul class="hero-benefits" aria-label="Beneficios MOKI">
+              <li>
+                <span class="benefit-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 3h6" />
+                    <path d="M10 3v3l-2.5 3.5A3 3 0 0 0 7 11.2V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-7.8a3 3 0 0 0-.5-1.7L14 6V3" />
+                  </svg>
+                </span>
+                <span>Botella<br />reutilizable</span>
+              </li>
+              <li>
+                <span class="benefit-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                </span>
+                <span>Tu nombre<br />en la etiqueta</span>
+              </li>
+              <li>
+                <span class="benefit-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                </span>
+                <span>Pedidos en<br />Jalapa</span>
+              </li>
+            </ul>
           </div>
         </div>
-        <div
-          class="hero-stage"
-          data-enter-media
-          aria-label="Botellas MOKI de Café, Fresa y Matcha"
-        >
-          <div class="hero-word" aria-hidden="true">MOKI</div>
-          <img
-            src="assets/images/cafe.webp"
-            width="340"
-            height="900"
-            alt="MOKI Café"
-            fetchpriority="high"
-          />
-          <img
-            src="assets/images/fresa.webp"
-            width="340"
-            height="900"
-            alt="MOKI Fresa"
-            fetchpriority="high"
-          />
-          <img
-            src="assets/images/matcha.webp"
-            width="340"
-            height="900"
-            alt="MOKI Matcha"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="hero-bottom">
-          <span>Tu bebida, tu estilo.</span
-          ><a class="text-link" href="#sabores">Encuentra tu sabor</a>
+        <div class="hero-marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span class="marquee-item"><i>♥</i> BEBIDAS FRÍAS</span>
+            <span class="marquee-item"><i>♥</i> TU NOMBRE EN CADA ETIQUETA</span>
+            <span class="marquee-item"><i>♥</i> BOTELLA REUTILIZABLE</span>
+            <span class="marquee-item"><i>♥</i> SEIS SABORES</span>
+            <span class="marquee-item"><i>♥</i> JALAPA, GUATEMALA</span>
+            <span class="marquee-item"><i>♥</i> BEBIDAS FRÍAS</span>
+            <span class="marquee-item"><i>♥</i> TU NOMBRE EN CADA ETIQUETA</span>
+            <span class="marquee-item"><i>♥</i> BOTELLA REUTILIZABLE</span>
+            <span class="marquee-item"><i>♥</i> SEIS SABORES</span>
+            <span class="marquee-item"><i>♥</i> JALAPA, GUATEMALA</span>
+          </div>
         </div>
       </section>
 
@@ -155,12 +276,10 @@
       >
         <div class="section-header">
           <div>
-            <div class="eyebrow">Seis sabores MOKI</div>
-            <h2 id="flavors-heading">Encuentra tu <em>favorito.</em></h2>
+            <h2 id="flavors-heading">¿A qué sabe tu pausa?</h2>
           </div>
           <p>
-            Elige tu favorito. Nosotros ponemos la presentación; tú le das tu
-            estilo.
+            Del primer café al antojo de algo dulce. Encuentra el sabor que va contigo.
           </p>
         </div>
         <div class="catalog-toolbar">
@@ -198,7 +317,7 @@
             </div>
             <div class="product-details">
               <div>
-                <span class="product-subtitle">CLÁSICOS · FRÍO</span>
+                <span class="product-subtitle">Café de siempre</span>
                 <h3>Café</h3>
               </div>
               <button
@@ -227,7 +346,7 @@
             </div>
             <div class="product-details">
               <div>
-                <span class="product-subtitle">ESPECIADO · FRÍO</span>
+                <span class="product-subtitle">Un toque de especias</span>
                 <h3>Chai</h3>
               </div>
               <button
@@ -256,7 +375,7 @@
             </div>
             <div class="product-details">
               <div>
-                <span class="product-subtitle">GALLETAS · FRÍO</span>
+                <span class="product-subtitle">Para fans de las galletas</span>
                 <h3>Oreo</h3>
               </div>
               <button
@@ -285,7 +404,7 @@
             </div>
             <div class="product-details">
               <div>
-                <span class="product-subtitle">FRUTAL · FRÍO</span>
+                <span class="product-subtitle">Tu pausa rosa</span>
                 <h3>Fresa</h3>
               </div>
               <button
@@ -314,7 +433,7 @@
             </div>
             <div class="product-details">
               <div>
-                <span class="product-subtitle">DULCE · FRÍO</span>
+                <span class="product-subtitle">Un antojo dulce</span>
                 <h3>Caramelo</h3>
               </div>
               <button
@@ -343,7 +462,7 @@
             </div>
             <div class="product-details">
               <div>
-                <span class="product-subtitle">TÉ · FRÍO</span>
+                <span class="product-subtitle">Una pausa en verde</span>
                 <h3>Matcha</h3>
               </div>
               <button
@@ -443,8 +562,7 @@
       >
         <div class="section-header">
           <div>
-            <div class="eyebrow">Tu combinación</div>
-            <h2 id="personalize-heading">Crea tu <em>pedido.</em></h2>
+            <h2 id="personalize-heading">Ahora sí, hazla tuya.</h2>
           </div>
           <p>
             Escoge cada sabor, escribe el nombre de su etiqueta y agrega todas
@@ -732,7 +850,7 @@
               </p>
             </div>
             <div class="order-summary-box">
-              <span>ENTREGA A DOMICILIO</span
+              <span>Entrega a domicilio</span
               ><strong>WhatsApp MOKI: +502 5230-4656</strong
               ><small
                 >Disponibilidad, zona de cobertura y costo por confirmar.</small
@@ -766,7 +884,7 @@
             <a class="btn btn-dark" href="#personaliza">Crear mi pedido</a>
           </div>
           <div class="jalapa-art" aria-hidden="true">
-            <span class="jalapa-art-small">CON AMOR,</span><strong>MOKI</strong
+            <span class="jalapa-art-small">Con amor,</span><strong>MOKI</strong
             ><span class="jalapa-art-script">para Jalapa.</span
             ><span class="art-heart">♡</span>
           </div>
@@ -775,8 +893,7 @@
 
       <section class="section faq shell wrap" aria-labelledby="faq-heading">
         <div class="faq-heading">
-          <div class="eyebrow">Antes de pedir</div>
-          <h2 id="faq-heading">Preguntas <em>frecuentes.</em></h2>
+          <h2 id="faq-heading">Antes del primer sorbo.</h2>
         </div>
         <div class="faq-list">
           <details>
@@ -976,6 +1093,7 @@
       </div></noscript
     >
     <script defer src="assets/js/catalog.js"></script>
+    <script defer src="assets/js/hero.js"></script>
     <script defer src="assets/js/motion.js"></script>
     <script defer src="assets/js/cart.js"></script>
     <script defer src="assets/js/storage.js"></script>

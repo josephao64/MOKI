@@ -157,12 +157,14 @@
       menu.hidden = true;
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Abrir menú");
+      document.body.style.overflow = "";
     };
     toggle.addEventListener("click", () => {
       const open = menu.hidden;
       menu.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      document.body.style.overflow = open ? "hidden" : "";
     });
     menu
       .querySelectorAll("a")
