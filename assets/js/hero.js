@@ -114,7 +114,7 @@
 
   function commitFlavor(flavor, generation) {
     stage.dataset.flavorId = flavor.image || "";
-    bgTitle.textContent = flavor.displayTitle || flavor.name.toUpperCase();
+    bgTitle.textContent = flavor.name;
     bgTitle.dataset.len = (flavor.displayTitle || flavor.name).length >= 7 ? "long" : "short";
     cupImg.src = M.imageFor(flavor.name);
     cupImg.alt = `Botella MOKI sabor ${flavor.name}`;
@@ -162,7 +162,7 @@
     switchTimer = setTimeout(() => {
       if (gen !== switchGeneration) return;
       commitFlavor(flavor, gen);
-    }, 220);
+    }, 110);
   }
 
   prevBtn?.addEventListener("click", () => selectFlavor(currentIndex - 1));

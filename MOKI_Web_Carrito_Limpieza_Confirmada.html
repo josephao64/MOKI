@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="assets/css/order.css" />
     <link rel="stylesheet" href="assets/css/responsive.css" />
     <link rel="stylesheet" href="assets/css/motion.css" />
+    <link rel="stylesheet" href="assets/css/hero.css" />
     <link rel="stylesheet" href="assets/vendor/taste/motion/motion.css" />
     <script>
       document.documentElement.classList.add("m-enter");
@@ -101,49 +102,17 @@
     <main id="contenido">
       <section class="hero" aria-labelledby="hero-title" data-enter>
         <div class="hero-grid shell wrap">
-          <div class="hero-copy">
-            <span class="pill-badge">
-              <span class="pill-heart" aria-hidden="true">♥</span>
-              Bebidas frías personalizadas · Jalapa
-            </span>
-            <h1 id="hero-title">
-              Tu bebida fría,<br /><span class="highlight"
-                >con tu nombre.<svg
-                  class="highlight-wave"
-                  viewBox="0 0 260 12"
-                  fill="none"
-                  aria-hidden="true"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M3 8.5C46 2.5 92 2.5 130 6.5C168 10.5 216 9.5 257 3.5"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                  /></svg
-              ></span>
-            </h1>
-            <p class="hero-description">
-              Seis sabores helados en botella reutilizable, con tu nombre en la
-              etiqueta para disfrutar en Jalapa.
-            </p>
-          </div>
-
+          <h1 id="hero-title">
+            <span>Mi pausa,</span>
+            <span>mi MOKI</span>
+            <span>con mi nombre.</span>
+          </h1>
           <div
             class="product-stage"
             id="productStage"
-            data-enter-media
             aria-label="Escenario interactivo de sabores MOKI"
           >
-            <div class="stage-visual">
-              <div class="radial-glow" aria-hidden="true"></div>
-              <span class="stage-sparkle stage-sparkle--tl" aria-hidden="true">✦</span>
-              <span class="stage-sparkle stage-sparkle--tr" aria-hidden="true">✦</span>
-              <span class="stage-heart stage-heart--l" aria-hidden="true">♥</span>
-              <span class="stage-heart stage-heart--r" aria-hidden="true">♥</span>
-              <p class="bg-title stage-element" id="bgTitle" aria-hidden="true">
-                FRESA
-              </p>
+            <div class="stage-visual" data-enter-media>
               <div class="cup-float">
                 <img
                   src="assets/images/fresa.webp"
@@ -168,10 +137,12 @@
               </div>
             </div>
 
+            <p class="flavor-caption">Sabor <strong id="bgTitle">Fresa</strong></p>
             <div class="flavor-selector-card">
               <p class="selector-label">
-                <span class="selector-heart" aria-hidden="true">♥</span>
+                
                 Elige tu sabor
+                <svg width="52" height="30" viewBox="0 0 52 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 3Q32 0 44 25M34 20L45 26L48 14"/></svg>
               </p>
               <div class="selector-controls">
                 <button
@@ -212,59 +183,9 @@
             ></div>
           </div>
 
-          <div class="hero-actions-wrap">
-            <div class="hero-actions">
-              <a
-                class="btn hero-btn-primary"
-                id="heroCustomizeBtn"
-                href="#personaliza"
-                >Personalizar mi MOKI <span aria-hidden="true">&rarr;</span></a
-              >
-              <a class="btn hero-btn-outline" href="#sabores">Ver sabores</a>
-            </div>
-            <ul class="hero-benefits" aria-label="Beneficios MOKI">
-              <li>
-                <span class="benefit-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 3h6" />
-                    <path d="M10 3v3l-2.5 3.5A3 3 0 0 0 7 11.2V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-7.8a3 3 0 0 0-.5-1.7L14 6V3" />
-                  </svg>
-                </span>
-                <span>Botella<br />reutilizable</span>
-              </li>
-              <li>
-                <span class="benefit-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 20h9" />
-                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
-                  </svg>
-                </span>
-                <span>Tu nombre<br />en la etiqueta</span>
-              </li>
-              <li>
-                <span class="benefit-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
-                    <circle cx="12" cy="11" r="2.2" />
-                  </svg>
-                </span>
-                <span>Pedidos en<br />Jalapa</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div class="hero-marquee" aria-hidden="true">
-          <div class="marquee-track">
-            <span class="marquee-item"><i>♥</i> BEBIDAS FRÍAS</span>
-            <span class="marquee-item"><i>♥</i> TU NOMBRE EN CADA ETIQUETA</span>
-            <span class="marquee-item"><i>♥</i> BOTELLA REUTILIZABLE</span>
-            <span class="marquee-item"><i>♥</i> SEIS SABORES</span>
-            <span class="marquee-item"><i>♥</i> JALAPA, GUATEMALA</span>
-            <span class="marquee-item"><i>♥</i> BEBIDAS FRÍAS</span>
-            <span class="marquee-item"><i>♥</i> TU NOMBRE EN CADA ETIQUETA</span>
-            <span class="marquee-item"><i>♥</i> BOTELLA REUTILIZABLE</span>
-            <span class="marquee-item"><i>♥</i> SEIS SABORES</span>
-            <span class="marquee-item"><i>♥</i> JALAPA, GUATEMALA</span>
+          <div class="hero-actions">
+            <a class="btn" href="#sabores">Ver sabores <span aria-hidden="true">→</span></a>
+            <a class="btn" id="heroCustomizeBtn" href="#personaliza">Preparar pedido por WhatsApp <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>

@@ -1,0 +1,102 @@
+/* MOKI storefront: the same controls sit beside the bottle or below it. */
+.announcement { display:none }
+.site-header, .mobile-menu { background:#fac5d1; border:0 }
+.menu-toggle { background:var(--bg); border-radius:50% }
+.hero {
+  --shelf:#eb879f;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 58% 45%,var(--flavor-glow),transparent 59%),#fac5d1;
+}
+.hero::before,.hero::after {
+  content:""; position:absolute; inset:auto 0 0; height:34%; z-index:-1;
+  background:linear-gradient(174deg,#ffced8 28%,#ec93ab 29%,#de7895);
+  clip-path:polygon(0 33%,100% 0,100% 100%,0 100%);
+}
+.hero::after {
+  left:30%; height:26%; background:linear-gradient(177deg,#ffb8c9 34%,var(--shelf) 35%,#cd547a);
+}
+.hero-grid {
+  display:grid; position:relative; align-items:center;
+  grid-template-columns:24% 50% 26%;
+  grid-template-areas:". title ." "pick visual actions" "pick caption actions" ". dots .";
+  padding-block:18px 32px;
+  min-height:calc(100svh - 84px);
+  align-content:center;
+}
+.hero h1 {
+  grid-area:title; display:grid; justify-items:center; position:relative; z-index:2;
+  font:800 clamp(32px,3.8vw,64px)/1.05 var(--font-hero);
+  color:var(--ink); letter-spacing:-.04em;
+}
+.hero h1 span { padding:.06em .5em .12em; background:white; border-radius:2em; white-space:nowrap }
+.hero h1 span:first-child { background:#ff92ad; font-size:.72em; rotate:-3deg }
+.hero h1 span:last-child { background:#fff0db; font-size:.8em; rotate:1deg }
+.hero h1::before,.hero h1::after { content:"♡"; position:absolute; font-size:.54em; top:26%; left:10%; rotate:-18deg; color:var(--berry) }
+.hero h1::after { left:auto; right:10%; rotate:18deg; top:48% }
+.product-stage { display:contents }
+.stage-visual {
+  grid-area:visual; position:relative; display:grid; place-items:center;
+  height:clamp(320px,48svh,535px); touch-action:pan-y;
+}
+.stage-visual::before { content:""; position:absolute; bottom:0; width:38%; height:7%; background:radial-gradient(ellipse,#69213655,transparent 70%) }
+.cup-float { height:92%; position:absolute; z-index:2 }
+.cup-img { height:100%; width:auto; filter:drop-shadow(5px 12px 9px #53132630) }
+.particles-float { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none }
+.particles-img { position:absolute; height:94%; width:100%; object-fit:contain }
+.flavor-caption { position:relative; z-index:3; grid-area:caption; justify-self:center; font:600 16px var(--font-hero); color:var(--ink); background:#fff7ec; padding:5px 20px; border-radius:40px }
+.flavor-caption strong { margin-left:6px; font-weight:800 }
+.flavor-selector-card { grid-area:pick; position:relative; rotate:-6deg; width:91%; justify-self:center }
+.selector-label { font:400 22px/1.6 var(--font-script); margin-bottom:12px }
+.selector-label svg { vertical-align:middle }
+.selector-controls { background:var(--bg); padding:14px 8px; border-radius:10px; box-shadow:0 14px 28px #82224224 }
+.selector-arrow { display:none }
+.flavor-list { display:grid; grid-template-columns:repeat(2,1fr); gap:10px 0 }
+.flavor-thumb { background:none; border:0; padding:0; display:grid; justify-items:center; color:var(--ink); font:700 13px var(--font-hero) }
+.flavor-thumb-ring { width:74px; height:74px; display:grid; place-items:center; position:relative; margin-bottom:4px }
+.flavor-thumb-ring img { height:62px; width:auto; transition:transform .32s var(--ease) }
+.flavor-thumb-ring::before {
+  content:""; position:absolute; inset:0; border:3px solid #eb567e;
+  border-radius:53% 46% 52% 48%; rotate:-16deg; opacity:0; scale:.7;
+  box-shadow:0 0 6px #e43f6677,inset 0 0 5px #e43f6655;
+  transition:scale .3s var(--ease),opacity .18s;
+}
+.is-active .flavor-thumb-ring::before { opacity:1; scale:1 }
+.is-active .flavor-thumb-ring img { transform:rotate(-10deg) }
+.pagination-dots { grid-area:dots; display:flex; justify-content:center }
+.pagination-dot { padding:0; width:28px; height:32px; border:0; background:none; display:grid; place-items:center }
+.pagination-dot::before { content:""; background:white; width:8px; height:8px; border-radius:9px; transition:width .24s }
+.pagination-dot.is-active::before { width:24px; background:var(--berry) }
+.hero-actions { grid-area:actions; display:grid; gap:12px; position:relative }
+.hero-actions .btn { background:var(--bg); border-radius:12px; justify-content:space-between; padding:12px 18px; font:700 16px var(--font-hero); color:var(--ink) }
+.hero-actions .btn:last-child { color:white; background:var(--berry); border:1px solid white }
+.hero-actions span { font-size:22px }
+.hero .is-switching .stage-element { transition-duration:110ms }
+@media(max-width:900px) {
+  .hero-grid { width:min(94%,500px); grid-template-columns:100%; grid-template-areas:"title" "visual" "caption" "pick" "dots" "actions"; padding:10px 0 32px; min-height:calc(100svh - 68px) }
+  .hero h1 { font-size:clamp(32px,9vw,44px) }
+  .hero h1::before { left:4% }
+  .hero h1::after { right:4% }
+  .hero::before { height:60% }
+  .hero::after { left:0; height:50% }
+  .stage-visual { height:clamp(215px,32svh,350px) }
+  .flavor-selector-card { rotate:0deg; width:100% }
+  .selector-label { font-size:17px; margin:4px 0 }
+  .selector-controls { padding:8px 2px }
+  .flavor-list { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .flavor-thumb { font-size:clamp(9px,2.65vw,13px) }
+  .flavor-thumb-ring { width:min(14vw,64px); height:min(14vw,64px) }
+  .flavor-thumb-ring img { height:min(11vw,52px) }
+  .hero-actions { gap:8px }
+  .hero-actions .btn { min-height:46px; padding:7px 16px; font-size:15px }
+  .flavor-caption { font-size:14px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hero h1 span { animation:label-arrive .52s var(--ease) backwards }
+  .hero h1 span:nth-child(2) { animation-delay:80ms }
+  .hero h1 span:last-child { animation-delay:160ms }
+  .flavor-selector-card { animation:label-arrive .55s .2s var(--ease) backwards }
+  .mobile-menu:not([hidden]) .mobile-menu-inner { animation:label-arrive .38s var(--ease) backwards }
+}
+@keyframes label-arrive { from { opacity:0; translate:0 18px; scale:.88 } }
