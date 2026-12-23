@@ -98,14 +98,26 @@
   align-items: center;
 }
 .statement-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rose);
   height: 620px;
   overflow: hidden;
   border-radius: 120px 120px 16px 16px;
 }
 .statement-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 26%;
+  height: 64%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 10px #68283b24);
+}
+.statement-photo img:first-child { rotate: -9deg; }
+.statement-photo img:last-child { rotate: 9deg; }
+.statement-photo img:nth-child(2) {
+  width: 32%;
+  height: 80%;
+  z-index: 1;
 }
 .statement-content h2 {
   margin: 16px 0 24px;
