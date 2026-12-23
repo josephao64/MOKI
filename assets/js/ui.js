@@ -4,6 +4,7 @@
   let toastTimer;
   function toast(message, undo) {
     const host = $("#toast");
+    ($("#cart-dialog").open ? $("#cart-notice") : document.body).append(host);
     host.replaceChildren(document.createTextNode(message));
     if (undo) {
       const button = document.createElement("button");
@@ -125,6 +126,9 @@
         if (ready && changed) M.motion.count(el);
       }
     });
+    $("#checkout-fields").hidden = !total;
+    $("#order-status").hidden = !total;
+    $("#continue-shopping").textContent = total ? "Agregar otra bebida" : "Elegir mi primera bebida";
     $("#cart-empty").hidden = cart.length > 0;
     $("#cart-summary").hidden = !cart.length;
     $("#floating-order").setAttribute(
@@ -145,7 +149,7 @@
       const target = list.querySelector(
         `[data-cart-id="${focusId}"] [data-action="${focusAction}"]`,
       );
-      (target || list.querySelector("button") || $("#add-to-cart")).focus({
+      (target || list.querySelector("button") || $("#continue-shopping")).focus({
         preventScroll: true,
       });
     }

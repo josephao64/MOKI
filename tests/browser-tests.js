@@ -76,6 +76,9 @@
       $("#cart-total").textContent === "5" &&
         $("#cart-list").children.length === 2,
     );
+    check("Carrito separado de la página", !$("#cart-dialog").open && !$("#cart-list").getClientRects().length);
+    $("#view-cart").click();
+    check("Abre el carrito con entrega", $("#cart-dialog").open && !$("#checkout-fields").hidden);
     let more = $('[data-cart-id="2"] [data-action="more"]');
     more.focus();
     more.click();
@@ -109,7 +112,11 @@
     input("#delivery-neighborhood", "Centro");
     input("#delivery-address", "Dirección de prueba");
     input("#delivery-reference", "Referencia de prueba");
+    $("#close-cart").click();
+    $("#header-cart").click();
+    check("Cerrar y volver conserva la dirección", $("#cart-dialog").open && $("#delivery-address").value === "Dirección de prueba");
     await reload();
+    $("#header-cart").click();
     check(
       "Recargar conserva carrito y borrador de entrega",
       $("#cart-total").textContent === "6" &&
@@ -167,6 +174,11 @@
         w.localStorage.getItem("moki-cart-v1") === null &&
         w.sessionStorage.getItem("moki-draft-v1") === null,
     );
+    check("La confirmación cierra el carrito", !$("#cart-dialog").open);
+    $("#header-cart").click();
+    check("Carrito vacío oculta entrega", $("#cart-dialog").open && $("#checkout-fields").hidden);
+    $("#continue-shopping").click();
+    check("Volver a elegir deja el foco en sabor", !$("#cart-dialog").open && d.activeElement.id === "flavor");
     $('[data-filter="Tés"]').click();
     check(
       "Filtro muestra Chai y Matcha",

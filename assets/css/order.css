@@ -555,3 +555,31 @@ body:has(dialog[open]) {
   color: white;
   text-decoration: underline;
 }
+
+#view-cart, #continue-shopping { margin-top: 18px; }
+.cart-dialog {
+  width: min(94vw, 580px);
+  padding-top: 0;
+  scroll-padding-top: 86px;
+}
+.cart-dialog .dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  align-items: center;
+  padding-block: 18px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.cart-dialog .dialog-header h2 { margin: 0; font-size: 30px; }
+.cart-dialog .close-dialog { border-radius: 50%; background: var(--surface); }
+.cart-dialog .delivery-fields { margin-top: 24px; padding-top: 20px; }
+.cart-dialog textarea { min-height: 100px; }
+.cart-dialog .toast { position: static; display: none; max-width: 100%; margin-top: 12px; padding: 10px; }
+.cart-dialog .toast.show { display: block; }
+.cart-dialog .cart-item-info { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  dialog.cart-dialog { padding: 0 16px 24px; }
+  .cart-dialog .cart-item { grid-template-columns: 36px minmax(0,1fr); }
+  .cart-dialog .cart-item-actions { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; }
+}

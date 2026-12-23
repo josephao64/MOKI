@@ -71,7 +71,7 @@
         >
         <button
           class="header-cart"
-          id="header-cart"
+          id="header-cart" aria-controls="cart-dialog" aria-haspopup="dialog"
           type="button"
           aria-label="Ver mi pedido"
         >
@@ -613,25 +613,16 @@
               ¿Quieres varios sabores o nombres diferentes? Agrégalos uno por
               uno. Puedes ajustar las cantidades en tu pedido.
             </p>
-            <section
-              class="cart-section"
-              id="order-cart"
-              aria-labelledby="cart-heading"
-            >
-              <div class="cart-heading-row">
-                <div>
-                  <span class="small-number">02 — TUS BEBIDAS</span>
-                  <h3 id="cart-heading">
-                    Tu pedido
-                    <span class="cart-inline-count" id="cart-inline-count"
-                      >0</span
-                    >
-                  </h3>
-                </div>
-                <span class="cart-mini-label">A tu estilo</span>
+            <button class="btn btn-outline btn-large" id="view-cart" type="button" aria-controls="cart-dialog" aria-haspopup="dialog">Ver mi carrito</button>
+            <dialog class="order-dialog cart-dialog" id="cart-dialog" aria-labelledby="cart-heading">
+              <div class="dialog-header">
+                <h2 id="cart-heading">Mi carrito <span class="cart-inline-count" id="cart-inline-count">0</span></h2>
+                <button class="close-dialog" id="close-cart" type="button" aria-label="Cerrar carrito" autofocus>×</button>
               </div>
+              <div id="cart-notice"></div>
+              <div id="order-cart">
               <p class="cart-empty" id="cart-empty">
-                Todavía no has agregado bebidas. Escoge tu primera MOKI arriba.
+                Tu carrito está vacío. Elige una bebida y escribe el nombre para su etiqueta.
               </p>
               <p id="order-status" class="order-status" role="status">
                 Agrega tu primera bebida
@@ -645,10 +636,12 @@
               <div class="cart-summary" id="cart-summary" hidden>
                 <span>Total de bebidas</span><strong id="cart-total">0</strong>
               </div>
-            </section>
+              </div>
+              <button type="button" class="btn btn-outline btn-large" id="continue-shopping">Agregar otra bebida</button>
+              <div id="checkout-fields" hidden>
             <div class="delivery-fields" aria-labelledby="delivery-heading">
               <div class="delivery-heading" id="delivery-heading">
-                <span class="small-number">03 — DATOS DE ENTREGA</span
+                <span class="small-number">Datos de entrega</span
                 ><span class="delivery-pill">A domicilio</span>
               </div>
               <label for="delivery-municipality">Municipio</label>
@@ -741,6 +734,8 @@
               revisar el mensaje antes de abrir WhatsApp. Allí debes presionar
               «Enviar». No se realizan cobros aquí.
             </p>
+              </div>
+            </dialog>
           </form>
         </div>
       </section>
@@ -841,7 +836,7 @@
       id="floating-order"
       class="floating-order"
       type="button"
-      aria-controls="order-cart"
+      aria-controls="cart-dialog" aria-haspopup="dialog"
       aria-label="Realizar pedido; 0 bebidas"
     >
       <span class="floating-icon" aria-hidden="true"

@@ -211,13 +211,26 @@
     toast("Nombre actualizado.");
   });
   $("#cancel-edit").addEventListener("click", () => editDialog.close());
-  ["floating-order", "header-cart"].forEach((id) =>
-    $("#" + id).addEventListener("click", () =>
-      scrollTo(cart.length ? "order-cart" : "personaliza"),
-    ),
+  const cartDialog = $("#cart-dialog");
+  function openCart() {
+    cartDialog.showModal();
+    cartDialog.scrollTop = 0;
+  }
+  ["floating-order", "header-cart", "view-cart"].forEach((id) =>
+    $("#" + id).addEventListener("click", openCart),
   );
+  $("#close-cart").addEventListener("click", () => cartDialog.close());
+  $("#continue-shopping").addEventListener("click", () => {
+    cartDialog.close();
+    scrollTo("order-form");
+    flavor.focus({ preventScroll: true });
+  });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!cartDialog.open) {
+      $("#add-to-cart").click();
+      return;
+    }
     if (!cart.length) {
       toast("Agrega una bebida antes de revisar el pedido.");
       name.focus();
@@ -249,7 +262,7 @@
   ["close-dialog", "edit-order", "not-sent"].forEach((id) =>
     $("#" + id).addEventListener("click", close),
   );
-  [dialog, editDialog].forEach((modal) =>
+  [dialog, editDialog, cartDialog].forEach((modal) =>
     modal.addEventListener("click", (event) => {
       const r = modal.getBoundingClientRect();
       if (
@@ -284,6 +297,7 @@
     updateSteps();
     renderCart(cart);
     close();
+    cartDialog.close();
     toast("Pedido limpiado después de tu confirmación.");
   });
   $("#copy-order").addEventListener("click", async () => {
