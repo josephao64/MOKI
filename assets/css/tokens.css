@@ -127,8 +127,8 @@ h2 em {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
-:target {
-  scroll-margin-top: 110px;
+section:target {
+  scroll-margin-top: 0;
 }
 .shell {
   width: min(var(--max), calc(100% - 96px));

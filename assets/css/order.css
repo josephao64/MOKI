@@ -166,7 +166,7 @@
 .input-wrap textarea,
 .edit-dialog input {
   width: 100%;
-  border: 1px solid #cdbbb0;
+  border: 1px solid #987d81;
   border-radius: 8px;
   background: white;
   padding: 12px 16px;
@@ -185,7 +185,7 @@
 }
 .input-wrap input::placeholder,
 .input-wrap textarea::placeholder {
-  color: #857064;
+  color: var(--muted);
 }
 .select-arrow {
   pointer-events: none;

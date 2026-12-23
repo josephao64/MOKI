@@ -100,7 +100,7 @@
   height: auto;
   aspect-ratio: 6 / 5;
   object-fit: cover;
-  object-position: center 57%;
+  object-position: center 59%;
   border-radius: 32px 32px 8px 8px;
 }
 .bottle-stories article + article img { object-position: center 56%; }

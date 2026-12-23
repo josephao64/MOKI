@@ -1,7 +1,7 @@
 /* MOKI storefront: the same controls sit beside the bottle or below it. */
 .announcement { display:none }
 .site-header, .mobile-menu { background:#fac5d1; border:0 }
-.menu-toggle { background:var(--bg); border-radius:50% }
+.menu-toggle { background:var(--berry); border-radius:50% }
 .hero {
   --shelf:#eb879f;
   position:relative;
