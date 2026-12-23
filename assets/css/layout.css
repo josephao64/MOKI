@@ -88,75 +88,27 @@
   max-width: 330px;
   color: var(--muted);
 }
-.statement {
-  background: #edf0e7;
-}
-.statement-layout {
+.statement { background: #fce8e5; }
+.bottle-stories {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 36px;
 }
-.statement-photo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--rose);
-  height: 620px;
-  overflow: hidden;
-  border-radius: 120px 120px 16px 16px;
+.bottle-stories img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  object-position: center 57%;
+  border-radius: 32px 32px 8px 8px;
 }
-.statement-photo img {
-  width: 26%;
-  height: 64%;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 10px #68283b24);
-}
-.statement-photo img:first-child { rotate: -9deg; }
-.statement-photo img:last-child { rotate: 9deg; }
-.statement-photo img:nth-child(2) {
-  width: 32%;
-  height: 80%;
-  z-index: 1;
-}
-.statement-content h2 {
-  margin: 16px 0 24px;
-}
-.statement-content > p {
-  color: var(--muted);
-  line-height: 1.8;
-}
-.features-rows {
-  margin-block: 24px;
-}
-.features-rows > div {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  padding: 18px 0;
-  border-bottom: 1px solid #d9c9be;
-}
-.feature-icon {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-}
-.feature-icon svg {
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1.5;
-}
-.features-rows strong {
-  display: block;
-  font-size: 16px;
-}
-.features-rows span:not(.feature-icon) {
-  color: var(--muted);
-  font-size: 14px;
+.bottle-stories article + article img { object-position: center 56%; }
+.bottle-stories h3 { margin: 24px 0 12px; font-size: clamp(27px, 2.6vw, 38px); }
+.bottle-stories p { max-width: 53ch; color: var(--muted); }
+.bottle-stories a { margin-top: 20px; }
+@media (max-width: 700px) {
+  .bottle-stories { grid-template-columns: 1fr; gap: 40px; }
 }
 .jalapa {
   background: var(--rose);
