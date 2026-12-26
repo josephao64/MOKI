@@ -105,6 +105,7 @@
       dot.setAttribute("aria-pressed", String(isCurrent));
     });
     if (customizeBtn) {
+      customizeBtn.hidden = !M.available(active.name);
       customizeBtn.dataset.selectedHeroFlavor = active.name;
     }
     if (statusEl) {
@@ -115,6 +116,7 @@
   function commitFlavor(flavor, generation) {
     stage.dataset.flavorId = flavor.image || "";
     bgTitle.textContent = flavor.name;
+    document.getElementById("hero-price").textContent = flavor.name + " · " + M.linePrice(flavor.name);
     bgTitle.dataset.len = (flavor.displayTitle || flavor.name).length >= 7 ? "long" : "short";
     cupImg.src = M.imageFor(flavor.name);
     cupImg.alt = `Botella MOKI sabor ${flavor.name}`;
@@ -224,7 +226,7 @@
   customizeBtn?.addEventListener("click", () => {
     const flavorSelect = document.getElementById("flavor");
     const active = flavors[currentIndex];
-    if (flavorSelect && active) {
+    if (flavorSelect && active && M.available(active.name)) {
       flavorSelect.value = active.name;
       flavorSelect.dispatchEvent(new Event("change", { bubbles: true }));
     }

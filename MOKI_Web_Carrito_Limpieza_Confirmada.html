@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#fff8f2" />
     <meta
       name="description"
-      content="MOKI — Tu bebida, tu estilo. Descubre bebidas frías en una presentación única y reutilizable, con personalización de nombre. Pedidos en Jalapa, Guatemala."
+      content="MOKI — Tu bebida, tu estilo. Descubre bebidas frías en una presentación única y reutilizable, con personalización de nombre. 480 ml desde Q15. Envío gratis solo en Jalapa, Guatemala."
     />
     <meta property="og:title" content="MOKI — Tu bebida, tu estilo." />
     <meta
@@ -115,10 +115,10 @@
             <div class="stage-visual" data-enter-media>
               <div class="cup-float">
                 <img
-                  src="assets/images/fresa.webp"
+                  src="assets/images/cafe.webp"
                   width="338"
                   height="900"
-                  alt="Botella MOKI sabor Fresa"
+                  alt="Botella MOKI sabor Café"
                   class="cup-img stage-element"
                   id="cupImg"
                   fetchpriority="high"
@@ -126,7 +126,7 @@
               </div>
               <div class="particles-float" aria-hidden="true">
                 <img
-                  src="assets/images/particles/fresa.webp"
+                  src="assets/images/particles/cafe.webp"
                   width="640"
                   height="640"
                   alt=""
@@ -137,7 +137,7 @@
               </div>
             </div>
 
-            <p class="flavor-caption">Sabor <strong id="bgTitle">Fresa</strong></p>
+            <p class="flavor-caption">Sabor <strong id="bgTitle">Café</strong></p>
             <div class="flavor-selector-card">
               <p class="selector-label">
                 
@@ -184,8 +184,13 @@
           </div>
 
           <div class="hero-actions">
+            <div class="offer">
+              <strong id="hero-price">Café · Q15</strong>
+              <div>480 ml · Tu nombre incluido</div>
+              <b>Envío gratis solo en Jalapa</b>
+            </div>
             <a class="btn" href="#sabores">Ver sabores <span aria-hidden="true">→</span></a>
-            <a class="btn" id="heroCustomizeBtn" href="#personaliza">Preparar pedido por WhatsApp <span aria-hidden="true">→</span></a>
+            <a class="btn" id="heroCustomizeBtn" href="#personaliza">Personalizar mi MOKI <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>
@@ -200,7 +205,7 @@
             <h2 id="flavors-heading">¿A qué sabe tu pausa?</h2>
           </div>
           <p>
-            Del primer café al antojo de algo dulce. Encuentra el sabor que va contigo.
+            Café Q15, Oreo Q17 y Chai Q20. Cada bebida viene en una botella de plástico reutilizable de 480 ml con tu nombre.
           </p>
         </div>
         <div class="catalog-toolbar">
@@ -218,7 +223,7 @@
             </button>
           </div>
           <span id="filter-status" role="status"
-            >6 sabores disponibles para explorar</span
+            >6 sabores para explorar</span
           >
         </div>
         <div class="flavor-grid">
@@ -398,8 +403,7 @@
           </article>
         </div>
         <p class="small-note">
-          Fotografías de referencia de los diseños MOKI. Consulta disponibilidad
-          y precios al realizar tu pedido.
+          Fotos de referencia. Próximamente: Fresa, Caramelo y Matcha.
         </p>
       </section>
 
@@ -414,9 +418,9 @@
             <article>
               <img src="assets/images/nombres.jpg" width="899" height="1599" loading="lazy"
                 alt="Chai para Mateo, Café para Sofía y Oreo para Diego, cada uno con su nombre en la etiqueta." />
-              <h3>Tu MOKI, con tu nombre</h3>
-              <p>Elige un sabor y escribe el nombre que quieres en la etiqueta. Si pides para varias personas, agrega cada bebida con su propio nombre.</p>
-              <a class="btn btn-dark" href="#client-name">Escribir mi nombre</a>
+              <h3>Para ti o para regalar</h3>
+              <p>Escribe un nombre o apodo y mira cómo queda. Para un cumpleaños o un pedido de oficina, agrega cada nombre por separado.</p>
+              <a class="btn btn-dark" href="#client-name">Crear mi etiqueta</a>
             </article>
             <article>
               <img src="assets/images/reutilizar.jpg" width="899" height="1599" loading="lazy"
@@ -588,6 +592,7 @@
                 +
               </button>
             </div>
+            <output id="selection-price" class="amount"></output>
             <button
               class="btn btn-dark btn-large add-to-cart"
               id="add-to-cart"
@@ -633,6 +638,7 @@
                 aria-live="polite"
                 aria-relevant="additions removals text"
               ></div>
+              <output class="amount" id="cart-price"></output>
               <div class="cart-summary" id="cart-summary" hidden>
                 <span>Total de bebidas</span><strong id="cart-total">0</strong>
               </div>
@@ -642,7 +648,7 @@
             <div class="delivery-fields" aria-labelledby="delivery-heading">
               <div class="delivery-heading" id="delivery-heading">
                 <span class="small-number">Datos de entrega</span
-                ><span class="delivery-pill">A domicilio</span>
+                ><span class="delivery-pill">Gratis solo en Jalapa</span>
               </div>
               <label for="delivery-municipality">Municipio</label>
               <div class="input-wrap">
@@ -711,15 +717,14 @@
               <p class="field-error" id="delivery-reference-error" hidden></p>
               <p class="delivery-note">
                 Tu dirección se conserva en esta pestaña durante la sesión y se
-                incluye en el mensaje de WhatsApp. Confirma cobertura y costo de
-                envío antes de pagar.
+                incluye en el mensaje de WhatsApp. El envío es gratis solo en Jalapa.
               </p>
             </div>
             <div class="order-summary-box">
               <span>Entrega a domicilio</span
               ><strong>WhatsApp MOKI: +502 5230-4656</strong
               ><small
-                >Disponibilidad, zona de cobertura y costo por confirmar.</small
+                >Confirma disponibilidad y hora de entrega por WhatsApp.</small
               >
             </div>
             <button
@@ -746,8 +751,7 @@
             <div class="eyebrow">Pedidos a domicilio</div>
             <h2 id="jalapa-heading">Tu MOKI,<br /><em>en Jalapa.</em></h2>
             <p>
-              Una nueva manera de disfrutar tus bebidas favoritas. Con tu
-              nombre, con tu estilo y listas para acompañarte.
+              Envío gratis solo en Jalapa. Pide una para ti o reúne los pedidos de tu oficina en una sola entrega.
             </p>
             <a class="btn btn-dark" href="#personaliza">Crear mi pedido</a>
           </div>
@@ -790,8 +794,7 @@
               <span class="plus" aria-hidden="true"></span>
             </summary>
             <p>
-              MOKI anuncia pedidos a domicilio en Jalapa. Consulta directamente
-              la cobertura, disponibilidad y condiciones antes de confirmar.
+              Sí, el envío es gratis solo en Jalapa. Para otras localidades, consulta cobertura y costo antes de pedir.
             </p>
           </details>
           <details>
@@ -802,8 +805,7 @@
             <p>
               Agrega tus bebidas al carrito, completa tu dirección y luego
               presiona «Revisar mi pedido». Revisa el resumen y abre WhatsApp
-              para enviarlo a +502 5230-4656. Los precios no están publicados
-              todavía.
+              para enviarlo a +502 5230-4656. Café Q15, Oreo Q17 y Chai Q20. Fresa, Caramelo y Matcha estarán disponibles próximamente.
             </p>
           </details>
         </div>

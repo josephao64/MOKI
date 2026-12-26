@@ -44,6 +44,23 @@
     const ready = !M.checkout.validate(values()).length;
     $("#step-delivery").classList.toggle("is-complete", ready);
   }
+  document.querySelectorAll(".product-details h3").forEach((heading) => {
+    const price = document.createElement("small");
+    price.className = "menu-price";
+    price.textContent = M.linePrice(heading.textContent.trim());
+    heading.after(price);
+  });
+  for (const option of flavor.options) {
+    option.disabled = !M.available(option.value);
+    option.textContent = option.value + " · " + M.linePrice(option.value);
+  }
+  document.querySelectorAll("[data-flavor]").forEach(button => {
+    if (M.available(button.dataset.flavor)) return;
+    button.disabled = true;
+    button.setAttribute("aria-label", button.dataset.flavor + " · Próximamente");
+    if (button.classList.contains("product-add")) button.hidden = true;
+    else button.querySelector("small").textContent += " · Próximamente";
+  });
   function updatePreview() {
     const product = M.productFor(flavor.value) || M.catalog[0];
     const image = $("#preview-product");
@@ -63,6 +80,8 @@
       : "Tu nombre va aquí";
     $("#preview-flavor").textContent = product.name;
     $("#preview-note").textContent = product.note;
+    $("#selection-price").textContent = product.name + " × " + M.cart.quantity(qty.value) +
+      " · " + M.linePrice(product.name, M.cart.quantity(qty.value));
     $("#preview-area").style.setProperty("--flavor-tint", product.tint);
     $("#preview-area").style.setProperty("--flavor-ink", product.ink);
     $("#name-count").textContent = Array.from(name.value).length + "/24";
@@ -93,7 +112,7 @@
     if (typeof draft[key] === "string")
       field.value = draft[key].slice(0, field.maxLength);
   });
-  if (M.productFor(draft.flavor)) flavor.value = draft.flavor;
+  if (M.available(draft.flavor)) flavor.value = draft.flavor;
   name.value = M.cart.normalizeName(draft.name);
   qty.value = M.cart.quantity(draft.quantity);
   form.addEventListener("input", (event) => {
@@ -107,6 +126,7 @@
     saveDraft();
   });
   name.addEventListener("input", updatePreview);
+  qty.addEventListener("input", updatePreview);
   qty.addEventListener("change", () => {
     qty.value = M.cart.quantity(qty.value);
     updatePreview();
@@ -231,6 +251,7 @@
       $("#add-to-cart").click();
       return;
     }
+    if (cart.some(item => !M.available(item.flavor))) return toast(M.orderPrice(cart));
     if (!cart.length) {
       toast("Agrega una bebida antes de revisar el pedido.");
       name.focus();

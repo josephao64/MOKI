@@ -94,13 +94,18 @@
       particlesImage: "assets/images/particles/matcha.webp",
     },
   ]);
+  const prices = new Map([["Café", 15], ["Oreo", 17], ["Chai", 20]]);
+  M.available = flavor => prices.has(flavor);
+  M.linePrice = (flavor, qty = 1) =>
+    prices.has(flavor) ? "Q" + prices.get(flavor) * qty : "Próximamente";
+  M.orderPrice = (items) => {
+    const known = items.filter(item => prices.has(item.flavor));
+    const sum = known.reduce((n, item) => n + prices.get(item.flavor) * item.qty, 0);
+    if (known.length === items.length) return "Bebidas: Q" + sum;
+    return "Retira los sabores marcados como Próximamente para continuar.";
+  };
   M.heroOrder = Object.freeze([
-    "Fresa",
-    "Café",
-    "Matcha",
-    "Caramelo",
-    "Oreo",
-    "Chai",
+    "Café", "Oreo", "Chai", "Fresa", "Caramelo", "Matcha",
   ]);
   M.productFor = (name) => M.catalog.find((product) => product.name === name);
   M.heroFlavors = Object.freeze(

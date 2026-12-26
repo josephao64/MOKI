@@ -68,7 +68,7 @@
       const info = document.createElement("div");
       info.className = "cart-item-info";
       const title = document.createElement("strong");
-      title.textContent = item.flavor;
+      title.textContent = item.flavor + " · " + M.linePrice(item.flavor, item.qty);
       const name = document.createElement("span");
       name.textContent = "Para " + item.name;
       const edit = button(
@@ -113,6 +113,7 @@
       if (ready && !previousIds.has(String(item.id))) M.motion.cartRow(row);
     }
     const total = M.cart.total(cart);
+    $("#cart-price").textContent = total ? M.orderPrice(cart) : "";
     [
       "cart-total",
       "cart-inline-count",
@@ -218,7 +219,7 @@
           if (!card.hidden) shown++;
         });
         $("#filter-status").textContent =
-          `${shown} sabores disponibles para explorar`;
+          `${shown} sabores para explorar`;
         M.motion.filter(
           Array.from(document.querySelectorAll(".product-card:not([hidden])")),
         );

@@ -35,9 +35,15 @@
       "MI PEDIDO",
       ...cart.map(
         (item, index) =>
-          `${index + 1}. ${item.flavor} — ${item.qty} ${item.qty === 1 ? "bebida" : "bebidas"} — Nombre: ${item.name}`,
+          `${index + 1}. ${item.flavor} — ${item.qty} ${item.qty === 1 ? "bebida" : "bebidas"} — Nombre: ${item.name} — ${M.linePrice(item.flavor, item.qty)}`,
       ),
       "Total de bebidas: " + M.cart.total(cart),
+      "",
+      M.orderPrice(cart),
+      "480 ml por botella · Nombre incluido",
+      data.municipality.toLowerCase() === "jalapa"
+        ? "Envío gratis en Jalapa"
+        : "Fuera de Jalapa: consultar cobertura y envío",
       "",
       "DIRECCIÓN DE ENTREGA",
       "Municipio: " + data.municipality,
@@ -45,7 +51,7 @@
       "Dirección: " + data.address,
       ...(data.reference ? ["Referencia: " + data.reference] : []),
       "",
-      "¿Me confirman disponibilidad, cobertura, precio y costo de envío?",
+      "¿Me confirman disponibilidad, total y hora de entrega?",
       "MOKI — Tu bebida, tu estilo.",
     ].join("\n");
   }

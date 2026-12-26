@@ -100,3 +100,15 @@
   .mobile-menu:not([hidden]) .mobile-menu-inner { animation:label-arrive .38s var(--ease) backwards }
 }
 @keyframes label-arrive { from { opacity:0; translate:0 18px; scale:.88 } }
+
+.offer,.amount,.menu-price{font-family:var(--font-hero);color:var(--p-ink)}
+.offer{background:#fffaf7;border-radius:22px;padding:clamp(14px,1.5vw,24px);box-shadow:0 6px 0 #44211512;font-size:16px}
+.offer strong{display:block;font:800 clamp(22px,2.1vw,36px)/1.1 var(--font-display);margin-bottom:6px}
+.offer b{display:block;border-top:1px dashed #cda6ac;margin-top:12px;padding-top:10px;color:var(--p-accent)}
+.menu-price,.amount:not(:empty){display:block;font-weight:800;color:var(--p-accent)}
+.menu-price{font-size:18px;margin-top:4px}
+.amount:not(:empty){padding:12px 16px;background:#fff0f3;border-radius:14px;margin:12px 0;font-size:18px}
+@media(max-width:900px){.offer{text-align:center;font-size:14px;padding:10px}.offer b{padding-top:5px;margin-top:5px}}
+.product-add[hidden],#heroCustomizeBtn[hidden]{display:none!important}
+.flavor-choice:disabled{opacity:.65;cursor:not-allowed}
+.flavor-choice:disabled small{white-space:normal;overflow-wrap:anywhere}
